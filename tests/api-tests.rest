@@ -1,0 +1,293 @@
+### REST Client Test File
+### Use this file with VS Code REST Client extension or similar tools
+### Replace {{baseUrl}} with http://localhost:3000
+
+@baseUrl = http://localhost:3000
+
+###############################################
+# FLEET MODULE TESTS
+###############################################
+
+### 1. Create a Vehicle
+POST {{baseUrl}}/api/v1/fleet
+Content-Type: application/json
+
+{
+  "name": "Toyota Coaster",
+  "plate_number": "UAH-001X",
+  "seats": 14,
+  "gasoline_type": "Diesel",
+  "available": true
+}
+
+### 2. Create Another Vehicle
+POST {{baseUrl}}/api/v1/fleet
+Content-Type: application/json
+
+{
+  "name": "Mercedes Sprinter",
+  "plate_number": "UAH-002X",
+  "seats": 20,
+  "gasoline_type": "Diesel",
+  "available": true
+}
+
+### 3. Get All Vehicles
+GET {{baseUrl}}/api/v1/fleet
+
+### 4. Get All Available Vehicles
+GET {{baseUrl}}/api/v1/fleet?available=true
+
+### 5. Search Vehicles
+GET {{baseUrl}}/api/v1/fleet?searchQuery=Toyota
+
+### 6. Get Single Vehicle (Replace {id} with actual vehicle ID)
+GET {{baseUrl}}/api/v1/fleet/{vehicle-id}
+
+### 7. Update Vehicle (Replace {id} with actual vehicle ID)
+PATCH {{baseUrl}}/api/v1/fleet/{vehicle-id}
+Content-Type: application/json
+
+{
+  "available": false
+}
+
+### 8. Delete Vehicle (Replace {id} with actual vehicle ID)
+DELETE {{baseUrl}}/api/v1/fleet/{vehicle-id}
+
+###############################################
+# DRIVERS MODULE TESTS
+###############################################
+
+### 1. Create a Driver
+POST {{baseUrl}}/api/v1/drivers
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "phone": "+256700123456",
+  "email": "john.doe@example.com",
+  "date_joined": "2025-12-11"
+}
+
+### 2. Create Another Driver
+POST {{baseUrl}}/api/v1/drivers
+Content-Type: application/json
+
+{
+  "name": "Jane Smith",
+  "phone": "+256700987654",
+  "email": "jane.smith@example.com",
+  "date_joined": "2025-12-10"
+}
+
+### 3. Get All Drivers
+GET {{baseUrl}}/api/v1/drivers
+
+### 4. Get Single Driver (Replace {id} with actual driver ID)
+GET {{baseUrl}}/api/v1/drivers/{driver-id}
+
+### 5. Search Drivers
+GET {{baseUrl}}/api/v1/drivers?searchQuery=John
+
+### 6. Assign Vehicle to Driver (Replace IDs)
+PATCH {{baseUrl}}/api/v1/drivers/{driver-id}/assign-vehicle/{vehicle-id}
+
+### 7. Get Drivers by Vehicle (Replace {vehicle-id})
+GET {{baseUrl}}/api/v1/drivers?vehicleId={vehicle-id}
+
+### 8. Add Trip to Driver (Replace {driver-id})
+POST {{baseUrl}}/api/v1/drivers/{driver-id}/trips
+Content-Type: application/json
+
+{
+  "tripId": "trip-001",
+  "date": "2025-12-11T08:00:00Z",
+  "route": "Kampala to Entebbe",
+  "distance": 35,
+  "duration": 45,
+  "passengers": 12,
+  "revenue": 240000,
+  "status": "completed"
+}
+
+### 9. Unassign Vehicle from Driver (Replace {driver-id})
+PATCH {{baseUrl}}/api/v1/drivers/{driver-id}/unassign-vehicle
+
+### 10. Update Driver (Replace {driver-id})
+PATCH {{baseUrl}}/api/v1/drivers/{driver-id}
+Content-Type: application/json
+
+{
+  "phone": "+256700999888"
+}
+
+### 11. Delete Driver (Replace {driver-id})
+DELETE {{baseUrl}}/api/v1/drivers/{driver-id}
+
+###############################################
+# SERVICES MODULE TESTS
+###############################################
+
+### 1. Create Airport Transfer Service
+POST {{baseUrl}}/api/v1/services
+Content-Type: application/json
+
+{
+  "name": "Airport Transfer Service",
+  "description": "Professional airport pickup and drop-off service with experienced drivers",
+  "activities": [
+    "Pick-up from location",
+    "Safe transport",
+    "Drop-off at destination",
+    "Luggage handling"
+  ]
+}
+
+### 2. Create City Tour Service
+POST {{baseUrl}}/api/v1/services
+Content-Type: application/json
+
+{
+  "name": "City Tour Package",
+  "description": "Guided city tour with local attractions and cultural sites",
+  "activities": [
+    "Hotel pickup",
+    "Visit historical sites",
+    "Photo opportunities",
+    "Local cuisine lunch",
+    "Shopping stops",
+    "Hotel drop-off"
+  ]
+}
+
+### 3. Create Maintenance Service
+POST {{baseUrl}}/api/v1/services
+Content-Type: application/json
+
+{
+  "name": "Vehicle Maintenance",
+  "description": "Complete vehicle maintenance and servicing",
+  "activities": [
+    "Oil change",
+    "Tire rotation",
+    "Brake inspection",
+    "Engine diagnostics",
+    "Interior cleaning",
+    "Exterior wash"
+  ]
+}
+
+### 4. Get All Services
+GET {{baseUrl}}/api/v1/services
+
+### 5. Search Services
+GET {{baseUrl}}/api/v1/services?searchQuery=transfer
+
+### 6. Get Single Service (Replace {service-id})
+GET {{baseUrl}}/api/v1/services/{service-id}
+
+### 7. Add Activity to Service (Replace {service-id})
+POST {{baseUrl}}/api/v1/services/{service-id}/activities
+Content-Type: application/json
+
+{
+  "activity": "Real-time GPS tracking"
+}
+
+### 8. Update Service (Replace {service-id})
+PATCH {{baseUrl}}/api/v1/services/{service-id}
+Content-Type: application/json
+
+{
+  "description": "Premium airport transfer service with luxury vehicles and professional chauffeurs"
+}
+
+### 9. Remove Activity from Service (Replace {service-id} and encode activity name)
+DELETE {{baseUrl}}/api/v1/services/{service-id}/activities/Real-time%20GPS%20tracking
+
+### 10. Delete Service (Replace {service-id})
+DELETE {{baseUrl}}/api/v1/services/{service-id}
+
+###############################################
+# INTEGRATION TESTS
+###############################################
+
+### Complete Workflow Test
+### 1. Create a vehicle
+### 2. Create a driver
+### 3. Assign vehicle to driver
+### 4. Add trip to driver
+### 5. Create a service
+### 6. Get all data to verify
+
+### Get All Fleet Vehicles
+GET {{baseUrl}}/api/v1/fleet
+
+### Get All Drivers with Vehicles
+GET {{baseUrl}}/api/v1/drivers
+
+### Get All Services
+GET {{baseUrl}}/api/v1/services
+
+###############################################
+# ERROR HANDLING TESTS
+###############################################
+
+### Test Duplicate Plate Number (Should return 406)
+POST {{baseUrl}}/api/v1/fleet
+Content-Type: application/json
+
+{
+  "name": "Test Vehicle",
+  "plate_number": "UAH-001X",
+  "seats": 10,
+  "gasoline_type": "Petrol"
+}
+
+### Test Duplicate Email (Should return 406)
+POST {{baseUrl}}/api/v1/drivers
+Content-Type: application/json
+
+{
+  "name": "Test Driver",
+  "phone": "+256700111222",
+  "email": "john.doe@example.com"
+}
+
+### Test Duplicate Service Name (Should return 406)
+POST {{baseUrl}}/api/v1/services
+Content-Type: application/json
+
+{
+  "name": "Airport Transfer Service",
+  "description": "Test",
+  "activities": ["Test"]
+}
+
+### Test Missing Required Fields (Should return 400)
+POST {{baseUrl}}/api/v1/fleet
+Content-Type: application/json
+
+{
+  "name": "Test Vehicle"
+}
+
+### Test Invalid Vehicle Assignment (Should return 400)
+PATCH {{baseUrl}}/api/v1/drivers/{driver-id}/assign-vehicle/invalid-uuid-here
+
+###############################################
+# PAGINATION & FILTERING TESTS
+###############################################
+
+### Test Pagination - Limit 5
+GET {{baseUrl}}/api/v1/fleet?limit=5&offset=0
+
+### Test Sorting - By Name Ascending
+GET {{baseUrl}}/api/v1/services?sortField=name&sortOrder=asc
+
+### Test Filtering - Available Vehicles Only
+GET {{baseUrl}}/api/v1/fleet?available=true
+
+### Test Complex Query
+GET {{baseUrl}}/api/v1/drivers?limit=10&offset=0&sortField=date_joined&sortOrder=desc

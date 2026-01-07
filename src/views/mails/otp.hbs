@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #000;
+    }
+
+    .wrapper {
+      width: 100%;
+      background-color: #f9f9f9;
+      padding: 24px 0;
+    }
+
+    .card {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .bar {
+      height: 6px;
+      background: linear-gradient(90deg, #375A34, #C7A253);
+    }
+
+    .content {
+      padding: 32px 28px 16px 28px;
+      color: #000;
+    }
+
+    .logo {
+      display: block;
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 8px 0 0 0;
+      color: #375A34;
+    }
+
+    .brand-pill {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      background: #C7A253;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .greeting {
+      margin: 16px 0 8px 0;
+      font-size: 16px;
+      color: #000;
+    }
+
+    .muted {
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .otp-box {
+      background-color: #f0f5f0;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin: 16px 0 12px 0;
+    }
+
+    .otp-label {
+      font-size: 14px;
+      color: #334155;
+      margin: 0 0 6px 0;
+    }
+
+    .otp-code {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #375A34;
+      margin: 8px 0 8px 0;
+    }
+
+    .otp-expiry {
+      font-size: 12px;
+      color: #64748b;
+      margin: 0;
+    }
+
+    .footer {
+      padding: 0 28px 24px 28px;
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .footer a {
+      color: #375A34;
+      text-decoration: underline;
+    }
+  </style>
+  <title>Login OTP - AutoDeco Centre</title>
+</head>
+
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <div class="bar"></div>
+      <div class="content">
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+          <tr>
+            <td style="padding-bottom: 8px;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td>
+                    <img class="logo"
+                      src="https://res.cloudinary.com/dgfsgfzee/image/upload/v1766510388/autodeco/co8s3bmr1evyewor8eca.jpg"
+                      alt="AutoDeco Centre Logo" />
+                  </td>
+                  <td style="padding-left:12px; vertical-align:middle;">
+                    <div class="brand-title">AutoDeco <span style="color:#C7A253;">Centre</span></div>
+                    <div class="brand-pill">Vehicle Services</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+
+        <p class="greeting">Dear {{to.firstName}} {{to.lastName}},</p>
+        <p class="muted">A login attempt was made on your account. Use the following One-Time Password (OTP) to proceed:
+        </p>
+
+        <div class="otp-box">
+          <p class="otp-label">Your One-Time Password (OTP)</p>
+          <div class="otp-code">{{otp}}</div>
+          <p class="otp-expiry">This code expires in 5 minutes.</p>
+        </div>
+
+        <p class="muted">If you did not attempt to log in, please change your password immediately and contact our
+          support team at <a href="mailto:info@autodecocentre.com">info@autodecocentre.com</a>.</p>
+
+        <p class="muted" style="margin-top:16px;">Best regards,<br />AutoDeco Centre Team</p>
+      </div>
+
+      <div class="footer">
+        <hr style="border:none; border-top:1px solid #d1d5db; margin: 8px 0 12px 0;" />
+        <div style="text-align: left; padding: 0 28px;">
+          <h1
+            style="font-size: 18px; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1; margin: 0; color: #000;">
+            AUTODECO CENTRE</h1>
+          <p
+            style="font-size: 11px; font-weight: 700; margin: 6px 0 0; text-transform: uppercase; letter-spacing: 0.025em; color: #000;">
+            Motorcycle Sales & Services</p>
+          <p style="font-size: 10px; margin: 4px 0 0; opacity: 0.8; color: #000;">Pece Vanguard, Commercial Road, Gulu
+          </p>
+          <p style="font-size: 10px; margin: 0; opacity: 0.8; color: #000;">Tel: 0775246973 / +256757044538</p>
+          <p style="font-size: 10px; margin: 0; opacity: 0.8; color: #000;">lubzevans@gmail.com</p>
+          <div style="border-bottom: 2px double #000; margin-top: 12px; margin-bottom: 12px;"></div>
+        </div>
+        <p>© {{year}} AutoDeco Centre. All rights reserved.</p>
+        <p>Gulu, Uganda</p>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

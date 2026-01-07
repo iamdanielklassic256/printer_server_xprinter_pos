@@ -1,0 +1,34 @@
+name: Project's Continuous Integration
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'dev'
+  pull_request:
+    branches:
+      - 'main'
+      - 'dev'
+
+jobs:
+  run-linters:
+    name: Run linters
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out Git repository
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v1
+        with:
+          node-version: '20.x'
+
+      - name: Setup Yarn
+        uses: mskelton/setup-yarn@v1.6.0
+
+      - name: Install Node.js dependencies
+        run: yarn
+
+      - name: Run ESLint
+        run: yarn lint

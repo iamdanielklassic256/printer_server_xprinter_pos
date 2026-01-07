@@ -1,0 +1,17 @@
+export enum UnitDefinitionEnum {
+  trees = 'trees',
+  pads = 'pads',
+  books = 'books',
+  phones = 'phones',
+  bikes = 'bikes',
+  boxes = 'boxes',
+  kgs = 'kgs',
+  liters = 'liters',
+  bags = 'bags',
+  seatpacks = 'seatpacks',
+  t_shirts = 't_shirts',
+  meal_packs = 'meal_packs',
+  certificates = 'certificates',
+  computers = 'computers',
+  buildings = 'buildings',
+}

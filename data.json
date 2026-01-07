@@ -1,0 +1,62 @@
+{
+  "addPackagePayload": [
+    {
+      "packageId": "f39d9acf-f02c-4c8d-a9ff-f9ab350ca9db"
+    }
+  ],
+  "addTrainingPayload": [
+    {
+      "trainingId": "a2c58f24-d361-4201-b296-30fa1fbeb344"
+    }
+  ],
+  "address": "Arua",
+  "attachBeneficiaryToWorkflowPayload": [
+    {
+      "workflowId": "1adabb51-a1bc-4a68-91c7-4c21374b9974"
+    },
+    {
+      "workflowId": "fd9e318e-d1fd-4e67-a5af-cd871dae3528"
+    }
+  ],
+  "attachCardPayload": [
+    {
+      "serialNumber": "99783556888237227688"
+    }
+  ],
+  "card": {
+    "associationId": null,
+    "attachedAt": "2023-08-31T09:01:34.240Z",
+    "attachedByAdminId": null,
+    "beneficiaryId": "95b72902-3292-4e8c-9715-0688a01b85b6",
+    "createdAt": "2023-08-31T09:01:34.240Z",
+    "id": "2420bae6-faaf-493b-9a4f-9d4b069343a5",
+    "serialNumber": "99783556888237227688",
+    "updatedAt": "2023-08-31T09:01:34.240Z"
+  },
+  "cardId": "2420bae6-faaf-493b-9a4f-9d4b069343a5",
+  "dateOfBirth": "2023-09-05T15:58:31.362Z",
+  "formAnswerPayload": [
+    {
+      "answers": ["Array"],
+      "beneficiaryId": "95b72902-3292-4e8c-9715-0688a01b85b6",
+      "formId": "000017c6-7a67-44f3-97eb-de66e1755612",
+      "organizationId": "0f09e475-4286-11ee-bf62-0ad05da46c64"
+    }
+  ],
+  "gender": "male",
+  "id": "95b72902-3292-4e8c-9715-0688a01b85b6",
+  "img": {
+    "name": "rn_image_picker_lib_temp_4b889cea-0dae-4ee1-81f8-024fa8687697.jpg",
+    "type": "image/jpeg",
+    "uri": "file:///data/user/0/com.bds/cache/rn_image_picker_lib_temp_4b889cea-0dae-4ee1-81f8-024fa8687697.jpg"
+  },
+  "isAddedOffline": true,
+  "isArchived": false,
+  "isPhoneVerified": false,
+  "isUpdatedOffline": true,
+  "latitude": 0,
+  "longitude": 0,
+  "name": "Ogua",
+  "nationality": "Ugandan",
+  "phone": "+256789564325"
+}
